@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>etudiant</title>
+        <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+         h3 {
+            color: #2c3e50;
+        }
+        form {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 30px;
+            box-sizing: border-box;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #pop {
+            color: #e74c3c;
+            background-color: #fde8e7;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #f5c6cb;
+            margin-bottom: 15px;
+            display: none;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        /* Style du tableau */
+        #table {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .vide {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 15px;
+        }
+    </style>
+    </head>
+    <body>
+        <h2>Gestion des étudiants</h2>
+        <div id="error"></div>
+        <label>
+            <legend>CIN: </legend>
+            <legend><input type="text" id="cin"></legend>
+        </label>
+        <label>
+            <legend>Nom: </legend>
+            <legend><input type="text" id="nom"></legend>
+        </label>
+        <label>
+            <legend>Formation: </legend>
+            <legend><input type="text" id="form"></legend>
+        </label>
+        <label>
+            <legend>Sexe: </legend>
+            <legend><input type="radio" id="Masculin" name="Sexe" value="Masculin">Masculin   <input type="radio" id="Féminin" name="Sexe" value="Féminin">Féminin</legend>
+        </label>
+        <label><button id="button" onclick="ajouterEtudiant()">Ajouter étudiants</button></label>
+        <div id="table"></div>
+        <script>
+            function ajouterEtudiant() {
+                let CIN=document.getElementById("cin").value;
+                let Nom=document.getElementById("nom").value;
+                let Formation=document.getElementById("form").value;
+                const radio=document.getElementsByName("Sexe");
+                let click="";
+                for(let i=0;i<radio.length;i++){
+                    if(radio[i].checked){
+                        click=radio[i].value;
+                        break;
+                    }
+                }
+                if(CIN!="" && Nom!="" && Formation!="" && click!=""){
+                    const table=document.getElementById("table");
+                    let element='<table border="1"> <tr> <th>CIN</th> <th>Nom</th> <th>Formation</th> <th>Sexe</th> </tr>'
+                    element=element+'<tr> <td>'+CIN+'</td> <td>'+Nom+'</td> <td>'+Formation+'</td> <td>'+click+'</td> </tr> </table>'
+                    table.innerHTML=element;
+                }
+            }
+            function afficherListeEtudiant() {
+                let CIN=document.getElementById("cin").value;
+                let Nom=document.getElementById("nom").value;
+                let Formation=document.getElementById("form").value;
+                const radio=document.getElementsByName("Sexe");
+                let click="";
+                for(let i=0;i<radio.length;i++){
+                    if(radio[i].checked){
+                        click=radio[i].value;
+                        break;
+                    }
+                }
+                const table=document.getElementById("table");
+                if(table.length==0){table.innerHTML='<p classe="vide" >Aucun étudiant engegistré</p>'
+                return;}
+                let element='<table border="1"> <tr> <th>CIN</th> <th>Nom</th> <th>Formation</th> <th>Sexe</th> </tr>';
+                element+='<tr> <td>'+CIN+'</td> <td>'+Nom+'</td> <td>'+Formation+'</td> <td>'+click+'</td> </tr> </table>';
+                table.innerHTML=element;
+            }
+            function reinitialiserFormulaire(){
+                document.getElementById("table").reset();
+            }
+            function afficherErreur(){
+                const error=document.getElementById("error");
+                let CIN=document.getElementById("cin").value;
+                let Nom=document.getElementById("nom").value;
+                let Formation=document.getElementById("form").value;
+                const radio=document.getElementsByName("Sexe");
+                let click="";
+                for(let i=0;i<radio.length;i++){
+                    if(radio[i].checked){
+                        click=radio[i].value;
+                        break;
+                    }
+                }
+                if(CIN=="" && Nom==""&&Formation==""&&click==""){
+                    let text='<p id="pop">complet les information</p>'
+                }
+            }
+        </script>
+    </body>
+</html>
